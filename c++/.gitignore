@@ -1,0 +1,5 @@
+# Hasil compile C++, bisa dibuat ulang kapan saja
+*.exe
+*.obj
+*.pdb
+*.ilk
