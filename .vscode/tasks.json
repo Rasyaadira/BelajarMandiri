@@ -1,0 +1,45 @@
+{
+    "tasks": [
+        {
+            // Langkah 1: buat folder "build" di samping file kode kalau belum ada.
+            // cl.exe tidak mau membuat folder sendiri, jadi harus disiapkan dulu.
+            "type": "process",
+            "label": "Make build folder",
+            "command": "cmd.exe",
+            "args": ["/c", "if not exist build mkdir build"],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": []
+        },
+        {
+            // Langkah 2: compile file yang sedang dibuka.
+            // Semua hasilnya (.exe, .obj, .pdb, .ilk) masuk ke folder "build".
+            "type": "cppbuild",
+            "label": "C/C++: cl.exe build active file",
+            "dependsOn": "Make build folder",
+            "command": "cl.exe",
+            "args": [
+                "/Zi",
+                "/EHsc",
+                "/nologo",
+                "/Fo:build\\",
+                "/Fd:build\\",
+                "/Fe:build\\${fileBasenameNoExtension}.exe",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Hasil compile masuk ke folder build."
+        }
+    ],
+    "version": "2.0.0"
+}
