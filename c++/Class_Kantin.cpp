@@ -50,8 +50,8 @@ int main(){
         case 1:
             cout << "Topup Amount : ";
             cin >> TopupAmount;
-            while (TopupAmount < 0){
-                cout << "Amount must be positive" << endl;
+            while (TopupAmount <= 0){
+                cout << "Amount must be more than 0" << endl;
                 cout << "Topup amount : ";
                 cin >> TopupAmount; 
             }
@@ -62,28 +62,24 @@ int main(){
         case 2:
             cout << "Pay Amount : ";
             cin >> PayAmount;
-            while (PayAmount < 0){
-                cout << "Amount must be positive" << endl;
+            while (PayAmount <= 0){
+                cout << "Amount must be more than 0" << endl;
                 cout << "pay amount : ";
                 cin >> PayAmount; 
             }
-            while (PayAmount > usr.BalanceCheck()){
+            if (PayAmount > usr.BalanceCheck()){
                 cout << "Insufficient balance" << endl;
-                cout << "Buy something else" << endl;
-                cout << "pay amount : ";
-                cin >> PayAmount;
-                while (PayAmount < 0){
-                    cout << "Amount must be positive" << endl;
-                    cout << "pay amount : ";
-                    cin >> PayAmount; 
-                }
+                cout << "Transaction cancel" << endl;
+                break;
+            } else {
+                usr.pay(PayAmount);
+                cout << "Paid, Current Balance : " << usr.BalanceCheck() << endl;
+                break;
             }
-            usr.pay(PayAmount);
-            cout << "Paid, Current Balance : " << usr.BalanceCheck() << endl;
-
         case 3:
             cout << "Card owner : " << usr.GetName() << endl;
             cout << "Balance : " << usr.BalanceCheck() << endl;
+            break;
         
         case 0:
             break;
